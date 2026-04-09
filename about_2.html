@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Kari Zeller</title>
+  <title>About Kari</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -21,7 +21,7 @@
       --text-primary: #2D2A33;
       --text-secondary: #8A8690;
       --border: #E8E4E0;
-      --serif: 'Instrument Serif', Georgia, serif;
+      --serif: 'Lora', Georgia, serif;
       --sans: 'Libre Franklin', 'Helvetica Neue', Helvetica, sans-serif;
       --content-width: 1200px;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -43,7 +43,12 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
+      padding: 20px 0;
+      transition: background 400ms var(--ease-out), box-shadow 400ms var(--ease-out), padding 400ms var(--ease-out);
+    }
+    .nav.scrolled {
       background: rgba(250, 248, 246, 0.92);
+      -webkit-backdrop-filter: blur(20px);
       backdrop-filter: blur(20px);
       box-shadow: inset 0 -1px 0 rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
       padding: 14px 0;
@@ -58,11 +63,14 @@
     }
     .nav__logo {
       font-family: var(--serif);
-      font-size: 22px;
-      color: var(--plum);
+      font-size: 24px;
+      font-weight: 400;
+      color: #ffffff;
       letter-spacing: -0.02em;
       text-decoration: none;
+      transition: color 400ms var(--ease-out);
     }
+    .nav.scrolled .nav__logo { color: var(--plum); }
     .nav__links {
       display: flex;
       align-items: center;
@@ -72,29 +80,94 @@
     .nav__links a {
       font-size: 14px;
       font-weight: 400;
-      color: var(--text-secondary);
+      color: rgba(255, 255, 255, 0.8);
       text-decoration: none;
-      letter-spacing: 0.01em;
-      transition: color 0.25s;
+      letter-spacing: 0.02em;
+      transition: color 300ms var(--ease-out), opacity 300ms var(--ease-out);
     }
-    .nav__links a:hover { color: var(--plum); }
-    .nav__links a.active { color: var(--plum); font-weight: 500; }
+    .nav__links a:hover { opacity: 0.6; }
+    .nav__links a.active { color: #fff; font-weight: 500; }
+    .nav.scrolled .nav__links a { color: var(--text-primary); }
+    .nav.scrolled .nav__links a:hover { opacity: 1; color: var(--plum); }
     .nav__cta {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-size: 14px;
       font-weight: 500;
-      color: var(--plum);
+      color: #ffffff;
       text-decoration: none;
-      border: 1.5px solid var(--plum-light);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 100px;
-      padding: 8px 18px;
-      transition: background 0.25s, border-color 0.25s;
+      padding: 10px 24px;
+      transition: background 300ms var(--ease-out), color 300ms var(--ease-out), border-color 300ms var(--ease-out), transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .nav__cta:hover { background: var(--plum-wash); border-color: var(--plum-mid); }
-    .nav__cta svg { transition: transform 0.25s var(--ease-out); }
+    .nav__cta:hover { background: rgba(255, 255, 255, 0.25); }
+    .nav__cta:active { transform: scale(0.98); }
+    .nav.scrolled .nav__cta { color: #ffffff; background: var(--plum); border-color: var(--plum); }
+    .nav.scrolled .nav__cta:hover { background: var(--plum-deep); border-color: var(--plum-deep); }
+    .nav__cta svg { transition: transform 300ms var(--ease-out); }
     .nav__cta:hover svg { transform: translateX(3px); }
+
+    /* Hamburger */
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px; height: 40px;
+      background: none; border: none;
+      cursor: pointer;
+      z-index: 110;
+      padding: 0;
+    }
+    .nav__hamburger span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: #ffffff;
+      transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms var(--ease-out), background 400ms var(--ease-out);
+    }
+    .nav__hamburger span:nth-child(1) { margin-bottom: 7px; }
+    .nav.scrolled .nav__hamburger span { background: var(--plum); }
+    .nav__hamburger.open span:nth-child(1) { transform: translateY(4.25px) rotate(45deg); background: #ffffff; }
+    .nav__hamburger.open span:nth-child(2) { transform: translateY(-4.25px) rotate(-45deg); background: #ffffff; }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      background: var(--plum-deep);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 500ms var(--ease-out);
+    }
+    .mobile-nav.open { opacity: 1; pointer-events: auto; }
+    .mobile-nav__links { list-style: none; text-align: center; display: flex; flex-direction: column; gap: 32px; }
+    .mobile-nav__links li {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+    }
+    .mobile-nav.open .mobile-nav__links li { opacity: 1; transform: translateY(0); }
+    .mobile-nav.open .mobile-nav__links li:nth-child(1) { transition-delay: 100ms; }
+    .mobile-nav.open .mobile-nav__links li:nth-child(2) { transition-delay: 200ms; }
+    .mobile-nav.open .mobile-nav__links li:nth-child(3) { transition-delay: 300ms; }
+    .mobile-nav.open .mobile-nav__links li:nth-child(4) { transition-delay: 400ms; }
+    .mobile-nav.open .mobile-nav__links li:nth-child(5) { transition-delay: 500ms; }
+    .mobile-nav__links a {
+      font-family: var(--serif);
+      font-size: 36px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: opacity 300ms var(--ease-out);
+    }
+    .mobile-nav__links a:hover { opacity: 0.6; }
 
     /* ─── CONTAINER ─── */
     .container {
@@ -105,7 +178,6 @@
 
     /* ─── PAGE HEADER ─── */
     .page-header {
-      padding-top: 72px;
       background: var(--plum-deep);
       border-bottom: 1px solid var(--plum-light);
       overflow: hidden;
@@ -128,10 +200,11 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        to bottom,
-        rgba(30, 18, 40, 0.18) 0%,
-        rgba(30, 18, 40, 0.0) 40%,
-        rgba(30, 18, 40, 0.72) 100%
+        to right,
+        rgba(30, 18, 40, 0.92) 0%,
+        rgba(30, 18, 40, 0.75) 40%,
+        rgba(30, 18, 40, 0.35) 65%,
+        rgba(30, 18, 40, 0.15) 100%
       );
       pointer-events: none;
     }
@@ -216,6 +289,15 @@
       font-weight: 300;
       padding-top: 8px;
     }
+    .perspective__intro-image {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
     .perspective__pillars {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -281,13 +363,28 @@
 
     /* ─── RANGE SECTION ─── */
     .range {
-      background: var(--surface);
+      background: #ffffff;
+      border-top: none;
     }
     .range__inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 100px;
+      gap: 64px;
       align-items: start;
+    }
+    .range__image {
+      position: sticky;
+      top: 100px;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+    .range__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
     }
     .range__pull {
       font-family: var(--serif);
@@ -354,40 +451,74 @@
 
     /* ─── CREDENTIALS ─── */
     .credentials {
-      background: var(--canvas);
+      position: relative;
+      background-image: url('brand-assets/DSA05817.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .credentials::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(30, 18, 40, 0.80);
+      z-index: 0;
+    }
+    .credentials .container {
+      position: relative;
+      z-index: 1;
+    }
+    .credentials .perspective__headline {
+      color: #fff;
+    }
+    .credentials .credential {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .credentials .credential__title {
+      color: #fff;
+    }
+    .credentials .credential__body {
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .credentials .credential__icon {
+      background: rgba(139, 106, 158, 0.2);
     }
     .credentials__grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0;
+      gap: 20px;
+      margin-top: 48px;
     }
     .credential {
-      padding: 44px 48px 44px 0;
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      padding: 32px 28px;
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 28px;
+      gap: 24px;
       align-items: start;
-      transition: background 0.2s;
+      transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), background 300ms;
     }
-    .credential:nth-child(odd) { padding-right: 48px; border-right: 1px solid var(--border); }
-    .credential:nth-child(even) { padding-left: 48px; padding-right: 0; }
-    .credential:nth-last-child(-n+2) { border-bottom: none; }
+    .credential:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.12);
+    }
     .credential__icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--plum-wash);
-      border: 1.5px solid var(--plum-light);
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(139, 106, 158, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
     .credential__icon svg {
-      width: 18px;
-      height: 18px;
-      stroke: var(--plum-mid);
+      width: 24px;
+      height: 24px;
+      stroke: var(--plum-light);
     }
     .credential__title {
       font-family: var(--serif);
@@ -406,6 +537,10 @@
     /* ─── PHILOSOPHY ─── */
     .philosophy {
       background: var(--plum-deep);
+      color: white;
+      border-top: none;
+    }
+    .philosophy .perspective__headline {
       color: white;
     }
     .philosophy .section-label {
@@ -481,20 +616,20 @@
     .homecoming__cta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 14px;
+      gap: 10px;
+      padding: 16px 36px;
+      font-size: 15px;
       font-weight: 500;
-      color: var(--plum);
+      color: #ffffff;
       text-decoration: none;
-      letter-spacing: 0.01em;
-      padding: 12px 28px;
-      border: 1.5px solid var(--plum-light);
+      background: var(--plum);
       border-radius: 100px;
-      transition: background 0.25s, border-color 0.25s;
+      transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1), background 300ms var(--ease-out);
     }
-    .homecoming__cta:hover { background: var(--plum-wash); border-color: var(--plum-mid); }
-    .homecoming__cta svg { transition: transform 0.25s var(--ease-out); }
-    .homecoming__cta:hover svg { transform: translateX(3px); }
+    .homecoming__cta:hover { background: var(--plum-deep); }
+    .homecoming__cta:active { transform: scale(0.98); }
+    .homecoming__cta svg { transition: transform 300ms var(--ease-out); }
+    .homecoming__cta:hover svg { transform: translateX(4px); }
 
     /* ─── FOOTER ─── */
     .footer {
@@ -540,16 +675,14 @@
       .page-header__text { padding: 0 24px 36px; }
       .perspective__intro { grid-template-columns: 1fr; gap: 32px; }
       .perspective__pillars { grid-template-columns: 1fr; }
-      .range__inner { grid-template-columns: 1fr; gap: 48px; }
+      .range__inner { grid-template-columns: 1fr; gap: 40px; }
       .range__pull { position: static; }
-      .credentials__grid { grid-template-columns: 1fr; }
-      .credential { grid-template-columns: auto 1fr; }
-      .credential:nth-child(odd),
-      .credential:nth-child(even) { padding: 32px 0; border-right: none; padding-right: 0; padding-left: 0; }
-      .credential:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
-      .credential:last-child { border-bottom: none; }
+      .range__image { position: static; aspect-ratio: 16 / 9; }
+      .credentials__grid { grid-template-columns: 1fr; gap: 16px; }
       .conviction { grid-template-columns: 40px 1fr; gap: 24px; }
       .nav__links { display: none; }
+      .nav__cta { display: none; }
+      .nav__hamburger { display: flex; }
     }
   </style>
 </head>
@@ -571,8 +704,22 @@
           <path d="M3.33 8h9.34M9 4.67 12.67 8 9 11.33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
+      <button class="nav__hamburger" aria-expanded="false" aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </nav>
+
+  <div class="mobile-nav" aria-hidden="true">
+    <ul class="mobile-nav__links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#services">How Kari Works</a></li>
+      <li><a href="index.html#who">Who Works With Kari</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="index.html#contact">Get in Touch</a></li>
+    </ul>
+  </div>
 
   <main id="main">
 
@@ -592,13 +739,12 @@
     <!-- PERSPECTIVE -->
     <section class="perspective">
       <div class="container">
-        <p class="section-label fade-in">Her Signature Perspective</p>
         <div class="perspective__intro">
-          <h2 class="perspective__headline fade-in">Kari works at the intersection of philosophy, psychology, and leadership.</h2>
+          <h2 class="perspective__headline fade-in">Her Signature Perspective</h2>
           <div class="perspective__body fade-in fade-in-delay-1">
-            <p>She has studied the mechanisms of language, the architecture of human identity, and the way emotions carry information that leaders often suppress or misread. She has spent thousands of hours coaching executives at the highest levels of organizations.</p>
-            <p style="margin-top:20px">What she found, consistently, is that the most consequential challenges in business are never only strategic — they are deeply human.</p>
+            <p>Kari has a background in philosophy, psychology, and business. She has studied the mechanisms of language, the architecture of human identity, and the way emotions carry information that leaders often suppress or misread. She has spent thousands of hours coaching executives at the highest levels of organizations. She has studied the mechanisms of language, the architecture of human identity, and the way emotions carry information that leaders often suppress or misread. She has spent thousands of hours coaching executives at the highest levels of organizations.</p>
           </div>
+          <img class="perspective__intro-image fade-in" src="brand-assets/DSA05900.jpg" alt="Kari Zeller at the whiteboard">
         </div>
         <div class="perspective__pillars fade-in">
           <div class="pillar">
@@ -623,35 +769,27 @@
     <!-- RANGE -->
     <section class="range">
       <div class="container">
-        <p class="section-label fade-in">The Range</p>
+        <h2 class="perspective__headline fade-in">The Range</h2>
+        <br>
         <div class="range__inner">
-          <div class="range__pull fade-in">
-            Kari's approach is a mosaic.<br><br>
-            <em>She goes to the thing that needs attending to — the uncomfortable truth everyone can feel and no one is willing to name.</em>
+          <div class="range__image fade-in">
+            <img src="brand-assets/DSC05800.jpg" alt="Kari Zeller speaking at the table">
           </div>
           <div class="range__content fade-in fade-in-delay-1">
-            <p>She pulls from many different streams of thought and practice — ontological, scientific, technological, and deeply human. Her work is informed by academic rigor and delivered with practical accessibility. That gives her an unusually wide range.</p>
+            <p>Her approach is a mosaic. She pulls from many different streams of thought and practice — ontological, scientific, technological, and deeply human. Her work is informed by academic rigor and delivered with practical accessibility.</p>
+            <p>That gives her an unusually wide range.</p>
             <p>In a one-on-one coaching session, she can help a senior executive access something lodged in the body since childhood that shows up as a leadership edge they have never been able to name.</p>
             <p>In front of 400 people, she can mobilize an entire organization through a fundamental shift in how they see themselves and their future.</p>
-            <p>She has often been described as a truth-teller. She speaks the uncomfortable truth. And then she helps people do the work of moving through it.</p>
-            <div class="range__skills">
-              <p class="range__skills-title">The human skills at the center of her work</p>
-              <ul>
-                <li>Reading the energy in a room</li>
-                <li>Sensing what a person actually cares about beneath what they are saying</li>
-                <li>Holding space for truth-telling that breaks through concrete</li>
-                <li>Mobilizing people by connecting them to a future they can see themselves in</li>
-              </ul>
-            </div>
+            <p>She has often been described as a truth-teller. She goes to the thing that needs attending to — the uncomfortable truth, the pattern everyone can feel and no one is willing to name. She speaks it. And then she helps people do the work of moving through it.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CREDENTIALS -->
+        <!-- CREDENTIALS -->
     <section class="credentials">
       <div class="container">
-        <p class="section-label fade-in">The Background</p>
+        <h2 class="perspective__headline fade-in">The Background</h2>
         <div class="credentials__grid">
 
           <div class="credential fade-in">
@@ -738,38 +876,34 @@
     <!-- PHILOSOPHY -->
     <section class="philosophy">
       <div class="container">
-        <p class="section-label fade-in">The Philosophy</p>
+        <h2 class="perspective__headline fade-in">The Philosophys</h2><br>
         <div class="philosophy__convictions">
 
           <div class="conviction fade-in">
             <span class="conviction__num">01</span>
             <div>
-              <p class="conviction__text">We live in a subjective world.</p>
-              <p class="conviction__sub">We experience reality through language, emotion, identity, and relationship. Most people have no idea how much authorship and agency they carry in constructing their own reality.</p>
+              <p class="conviction__sub">We live in a subjective world. We experience reality through language, emotion, identity, and relationship. Most people have no idea how much authorship and agency they carry in constructing their own reality.</p>
             </div>
           </div>
 
           <div class="conviction fade-in">
             <span class="conviction__num">02</span>
             <div>
-              <p class="conviction__text">Humans have fundamental cares that animate everything they do.</p>
-              <p class="conviction__sub">Belonging, safety, dignity, identity, contribution. When those cares are addressed, people move. When they are ignored, people resist. Most organizational change efforts fail because they address strategy and ignore what people actually care about.</p>
+              <p class="conviction__sub">Humans have fundamental cares that animate everything they do. Belonging, safety, dignity, identity, contribution. When those cares are addressed, people move. When they are ignored, people resist. Most organizational change efforts fail because they address strategy and ignore what people actually care about.</p>
             </div>
           </div>
 
           <div class="conviction fade-in">
             <span class="conviction__num">03</span>
             <div>
-              <p class="conviction__text">Emotions are information systems.</p>
-              <p class="conviction__sub">Frustration signals a thwarted intent. Anger signals injustice. Resignation signals a future someone has given up on. These are radically different situations that require radically different responses — and leaders often collapse all of them into "resistance" or "morale problems."</p>
+              <p class="conviction__sub">Emotions are information systems. Frustration signals a thwarted intent. Anger signals injustice. Resignation signals a future someone has given up on. These are radically different situations that require radically different responses — and leaders often collapse all of them into "resistance" or "morale problems."</p>
             </div>
           </div>
 
           <div class="conviction fade-in">
             <span class="conviction__num">04</span>
             <div>
-              <p class="conviction__text">Leadership is about realizing a future that was not going to happen anyway.</p>
-              <p class="conviction__sub">Management keeps the trains running. Leadership changes the tracks. And that kind of leadership requires understanding humans at a level most leadership training never touches.</p>
+              <p class="conviction__sub">Leadership is about realizing a future that was not going to happen anyway. Management keeps the trains running. Leadership changes the tracks. And that kind of leadership requires understanding humans at a level most leadership training never touches.</p>
             </div>
           </div>
 
@@ -802,6 +936,37 @@
   </footer>
 
   <script>
+    // Nav scroll state
+    const nav = document.querySelector('.nav');
+    function updateNavState() {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    }
+    window.addEventListener('scroll', updateNavState, { passive: true });
+    updateNavState();
+
+    // Mobile nav toggle
+    const hamburger = document.querySelector('.nav__hamburger');
+    const mobileNav = document.querySelector('.mobile-nav');
+    let mobileNavOpen = false;
+    hamburger.addEventListener('click', function () {
+      mobileNavOpen = !mobileNavOpen;
+      hamburger.classList.toggle('open', mobileNavOpen);
+      mobileNav.classList.toggle('open', mobileNavOpen);
+      hamburger.setAttribute('aria-expanded', mobileNavOpen);
+      mobileNav.setAttribute('aria-hidden', !mobileNavOpen);
+      document.body.style.overflow = mobileNavOpen ? 'hidden' : '';
+    });
+    mobileNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileNavOpen = false;
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+        mobileNav.setAttribute('aria-hidden', true);
+        document.body.style.overflow = '';
+      });
+    });
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
