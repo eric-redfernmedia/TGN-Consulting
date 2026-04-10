@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Kari</title>
+  <link rel="icon" type="image/png" href="brand-assets/tgn-colored.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
@@ -633,9 +634,8 @@
 
     /* ─── FOOTER ─── */
     .footer {
-      padding: 40px 0;
+      padding: 32px 0;
       border-top: 1px solid var(--border);
-      background: var(--canvas);
     }
     .footer__inner {
       max-width: var(--content-width);
@@ -646,13 +646,12 @@
       justify-content: space-between;
     }
     .footer__copy {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-secondary);
     }
     .footer__brand {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-secondary);
-      font-style: italic;
     }
 
     /* ─── FADE IN ─── */
@@ -683,6 +682,7 @@
       .nav__links { display: none; }
       .nav__cta { display: none; }
       .nav__hamburger { display: flex; }
+      .footer__inner { flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
 </head>
